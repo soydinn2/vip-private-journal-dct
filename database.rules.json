@@ -1,0 +1,15 @@
+{
+"rules": {
+"health": {
+".read": true,
+".write": false
+},
+"workspaces": {
+"$workspaceId": {
+".read": "$workspaceId.length >= 3 &&$workspaceId.length <= 128",
+".write": "!newData.exists() || ($workspaceId.length >= 3 &&$workspaceId.length <= 128 && newData.hasChildren(['workspaceKey', 'updatedAt']))",
+".indexOn": ["updatedAt"]
+}
+}
+}
+}
